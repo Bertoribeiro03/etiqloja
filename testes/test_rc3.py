@@ -23,6 +23,7 @@ class Atualizacao(unittest.TestCase):
             cls.pe = dict(tabela("File", "File Version"))
             cls.seq = dict(tabela("InstallExecuteSequence", "Action Sequence"))
             cls.limites = list(map(tuple, tabela("Upgrade", "VersionMin VersionMax ActionProperty")))
+            cls.mesma_versao = dict(tabela("Upgrade", "ActionProperty Attributes"))
             cls.reg = dict(tabela("Registry", "Name Value"))
 
     def test_produto_e_familia(self):
@@ -41,8 +42,15 @@ class Atualizacao(unittest.TestCase):
         self.assertIn(("", "7.0.1", "ANTERIOR"), self.limites)
         self.assertIn(("7.0.1", "", "MAISNOVA"), self.limites)
 
+    def test_substitui_pacote_anterior_sem_imagemath(self):
+        self.assertNotEqual(self.prop["ProductCode"], "{9F3FD365-1BD8-5844-BF50-2AB57C4051FF}")
+        self.assertEqual(int(self.mesma_versao["ANTERIOR"]), 512)
+        self.assertEqual(int(self.mesma_versao["MAISNOVA"]), 2)
+        self.assertFalse(any("imagemath" in k.lower() or "_imagingmath" in k.lower() for k in self.tree))
+        self.assertIn(r"runtime\packages\PIL\Image.py", self.tree)
+
     def test_versoes_reais(self):
-        self.assertEqual(len(self.pe), 286)
+        self.assertEqual(len(self.pe), 284)
         perfis = set()
         for i, p in enumerate(sorted(map(Path, self.tree)), 1):
             declarado = self.pe[f"F{i:05d}"]

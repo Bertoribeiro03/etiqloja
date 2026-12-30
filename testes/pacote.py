@@ -92,6 +92,12 @@ try{$s.CopyTo($f)}finally{$s.Dispose();$f.Dispose()}"""
         assert versions[k]==versao_pe(p),rel
         real[str(rel)]=digest(p)
     assert real==dados
+    def afetado(nome):
+        return Path(nome).name.lower().startswith(("imagemath.", "_imagingmath."))
+    assert not any(map(afetado,real))
+    for arquivo in root.rglob("*.zip"):
+        with zipfile.ZipFile(arquivo) as z:
+            assert not any(map(afetado,z.namelist()))
     assert [p.name for p in root.iterdir() if p.is_file()]==['EtiqLoja.exe']
     assert all(p.suffix.lower() not in {'.db','.pfx','.pem','.sqlite','.pdf','.docx','.lnk','.pyc','.cmd','.bat','.log'} for p in root.rglob('*'))
     with zipfile.ZipFile(root/"runtime/python315.zip") as z:

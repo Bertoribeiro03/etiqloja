@@ -33,11 +33,22 @@ print("Documentos íntegros",len(juridico.ACERVO),"artes",len(marca.ARQUIVOS),"e
 from leitura import ocr
 from lote import Modelo,Ajuste
 from PIL import Image,ImageDraw,ImageFont
+from importlib.util import find_spec
+from io import BytesIO
+assert find_spec("PIL.ImageMath") is None
+assert find_spec("PIL._imagingmath") is None
 assert isolamento.RAIZ==root/"app"
 im=Image.new("RGB",(690,120),"white")
 fonte=ImageFont.truetype(str(Path(os.environ["WINDIR"])/"Fonts/arial.ttf"),54)
 ImageDraw.Draw(im).text((35,20),"ETIQUETA 12345",font=fonte,fill="black")
-assert "12345" in ocr(im)
+for formato in ("PNG","TIFF"):
+    arquivo=BytesIO()
+    im.save(arquivo,format=formato)
+    with Image.open(arquivo) as aberta:
+        assert aberta.convert("L").tobytes()==im.convert("L").tobytes()
+        if formato=="PNG":
+            assert "12345" in ocr(aberta)
+print("PNG, TIFF e ausência de ImageMath no runtime conferidos",flush=True)
 print("OCR WinRT reconheceu a sequência sintética",flush=True)
 abrir=subprocess.Popen
 processos=[]
@@ -65,6 +76,8 @@ with pdf.open(stream=l.dados,filetype="pdf") as doc:
     assert len(doc)==7
 ref=json.loads((v/"testes/referencia55.json").read_text("utf8"))
 assert json.loads(json.dumps(resultado))==ref
+assert [v[0] for v in resultado["provas"]]==[4,4,4]
+print("12 símbolos nas três principais, provas digitais preservadas",flush=True)
 (v/"evidencias/equivalencia.json").write_text(json.dumps(resultado,indent=1),"utf8")
 print("V5.5 = V7 em ordem, totais, provas, texto e 21 rasters")
 

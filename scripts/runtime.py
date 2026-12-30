@@ -53,6 +53,9 @@ def audit():
 
 def montar():
     pacotes=verificar()
+    # GHSA-rr9w-vmjp-9cg9. A roda de desenvolvimento continua íntegra.
+    exclusoes=json.loads((S/"dependencias.json").read_text("utf8"))["exclusoes_empacotamento"]
+    assert exclusoes=={"pillow":["PIL/ImageMath.py","PIL/_imagingmath.cp315-win_amd64.pyd"]}
     R.mkdir(exist_ok=False)
     rt=R/"runtime"
     for n in ["python.exe","pythonw.exe","python315.dll","python3.dll","vcruntime140.dll","vcruntime140_1.dll"]:
@@ -71,6 +74,7 @@ def montar():
     qt_dll={s.replace("Qt","Qt6")+".dll" for s in modules}
     for item in pacotes:
         dist=md.distribution(item["nome"])
+        omitir=set(exclusoes.get(item["nome"], ()))
         count=0
         for entry in dist.files:
             rel=Path(entry)
@@ -86,12 +90,16 @@ def montar():
             elif top not in {"shiboken6","zxingcpp","zxing_cpp.libs","PIL","winrt","pymupdf","typing_extensions.py"}:continue
             p=LIB/rel
             assert entry.hash and entry.hash.mode=='sha256' and base64.urlsafe_b64encode(bytes.fromhex(digest(p))).rstrip(b'=').decode()==entry.hash.value,p.name
+            if rel.as_posix() in omitir:
+                omitir.remove(rel.as_posix())
+                continue
             # Usada também por shiboken e MuPDF antes da carga de Qt.
             if rel.as_posix()=="PySide6/msvcp140.dll":copiar(p,rt/"msvcp140.dll")
             else:copiar(p,rt/"packages"/rel)
             count+=1
         print(item["nome"],count)
         assert count
+        assert not omitir, f"Rever exclusões da roda {dist.name}: {omitir}"
     for p in S.glob("*.py"):
         if p.name in {"regressao_segura.py","revisar_interface.py","dependencias.py"}:continue
         copiar(p,R/("workers" if p.name=="leitor_isolado.py" else "app")/p.name)

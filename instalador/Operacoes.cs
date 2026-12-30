@@ -67,7 +67,13 @@ internal static class Operacoes {
         Exigir(!remover||antes==dir,"Não há instalação reconhecida do EtiqLoja.");
         if(antes=="")Exigir(!File.Exists(dir)&&!Directory.Exists(dir),"Destino já ocupado. Escolha outro nome.");
         else {
-            Exigir(Registro("ProductCode")==Pacote.Produto||(!remover&&new Version(Registro("DisplayVersion"))<new Version(Pacote.Versao)),"Versão diferente. Use o assistente correspondente.");
+            string codigo=Registro("ProductCode");
+            string versao=Registro("DisplayVersion");
+            // A primeira 7.0.1 ainda distribuía o componente ImageMath.
+            bool anterior701=Pacote.Versao=="7.0.1" && versao=="7.0.1" &&
+                codigo=="{9F3FD365-1BD8-5844-BF50-2AB57C4051FF}";
+            Exigir(codigo==Pacote.Produto || (!remover && (anterior701 ||
+                new Version(versao)<new Version(Pacote.Versao))),"Versão diferente. Use o assistente correspondente.");
             if(Directory.Exists(dir))ConferirArvore(dir);
         }
         Exigir(Process.GetProcessesByName("EtiqLoja").Length==0,"Feche o EtiqLoja antes de continuar.");

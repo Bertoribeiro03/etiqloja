@@ -11,7 +11,9 @@ TARGET=M/'EtiqLoja.msi'
 VERSION="7.0.1"
 UPGRADE="{A1D3F647-5E5B-48D9-B3FD-C1D1BA17955B}"
 def guid(s):return "{"+str(uuid.uuid5(uuid.UUID(UPGRADE),s)).upper()+"}"
-PRODUCT=guid("product:"+VERSION)
+# A retirada de componentes exige um ProductCode novo, mesmo na 7.0.1.
+PRODUCT=guid("product:"+VERSION+":sem-imagemath")
+INCLUI_ANTERIOR_MESMA_VERSAO=512 if VERSION=="7.0.1" else 0
 MSI=c.WinDLL('msi.dll',winmode=0x800)
 def ok(rc):
     if rc:raise OSError(rc,c.FormatError(rc))
@@ -108,7 +110,7 @@ def make():
                 ("DisplayIcon","[ETIQDIR]EtiqLoja.exe"),("UninstallString",r'"[ETIQDIR]uninstall\Remover.exe"'),
                 ("NoModify","#1"),("NoRepair","#1"),("EstimatedSize","#"+str(sum(x[3] for x in records)//1024))])])
         put("Upgrade","UpgradeCode VersionMin VersionMax Language Attributes Remove ActionProperty","s38 S20 S20 S255 i4 S255 s72",
-            "UpgradeCode VersionMin VersionMax Language Attributes",[(UPGRADE,"",VERSION,"",0,"","ANTERIOR"),(UPGRADE,VERSION,"","",2,"","MAISNOVA")])
+            "UpgradeCode VersionMin VersionMax Language Attributes",[(UPGRADE,"",VERSION,"",INCLUI_ANTERIOR_MESMA_VERSAO,"","ANTERIOR"),(UPGRADE,VERSION,"","",2,"","MAISNOVA")])
         put("LaunchCondition","Condition Description","s255 l255","Condition",[("VersionNT64 AND NOT MAISNOVA","Requer Windows x64 e versao compativel.")])
         seq="""FindRelatedProducts 25
 LaunchConditions 100

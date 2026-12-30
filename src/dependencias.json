@@ -1,5 +1,8 @@
 {
   "ambiente": "CPython 3.15.3 win_amd64",
+  "exclusoes_empacotamento": {
+    "pillow": ["PIL/ImageMath.py", "PIL/_imagingmath.cp315-win_amd64.pyd"]
+  },
   "pacotes": [
     {
       "nome": "pillow",
