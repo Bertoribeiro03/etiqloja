@@ -1,0 +1,110 @@
+{
+ "totais": [
+  3,
+  0,
+  112,
+  224,
+  0
+ ],
+ "ordem": [
+  [
+   1,
+   1,
+   4
+  ],
+  [
+   1,
+   2,
+   4
+  ],
+  [
+   1,
+   3,
+   4
+  ],
+  [
+   1,
+   4,
+   4
+  ],
+  [
+   2,
+   1,
+   2
+  ],
+  [
+   2,
+   2,
+   2
+  ],
+  [
+   3,
+   1,
+   1
+  ]
+ ],
+ "provas": [
+  [
+   4,
+   10,
+   [
+    "Transporte chave a 203 dpi",
+    "DANFE chave a 203 dpi"
+   ]
+  ],
+  [
+   4,
+   12,
+   [
+    "Transporte chave a 203 dpi",
+    "DANFE chave a 203 dpi"
+   ]
+  ],
+  [
+   4,
+   9,
+   [
+    "Transporte chave a 203 dpi",
+    "DANFE chave a 203 dpi"
+   ]
+  ]
+ ],
+ "texto": [
+  "755adc6fe32e8ee6c834c900fa74eeae28563b8154a32bd233a5d88c793f5e78",
+  "51c4004dfa8c2a21c2ef0854585ebbf3fb3c0ec58c510a3ce39801b228bfc07d",
+  "4c33d10274c5cdd5a2d8e55313e88225f804f9490c72769ba37c6fe21b867887",
+  "0389d8b7062c7f4ce93273e1b2aec91d22db5e1e95a0d24461ba4e3d86d42d39",
+  "e33d84adbf5076e7c2a6a71f1ad30d39b22d4fbd8e2327e10bf5165d7514c9f1",
+  "8f59123d0e21994bb3c29ad0c8574110317989e4d0b5ffe9024b3464a53354ea",
+  "a01e72bba8513c0fce08fd676f2e85fcf3e9a9593037a8d84824a8e3e01e10b2"
+ ],
+ "pixels": {
+  "203": [
+   "80589652d8ca3d4a15946751903fd1000e2f08348029d94c70491113369cb688",
+   "5bf3b2128a00b066b464c930c3850f0562fe341818bbae29c0eb35f091a24943",
+   "59bc9c8a0519476be33218387f42c289f186201e35e13cebe1f7f45250fa3a42",
+   "2c47e52bbc863ad1f5baadeff6e4a151e997d262ee5b5901a01f8d8880a4ee8a",
+   "c3264920e3679150c7a8896e1aceab2fd09b9c1bee9db3d16952d768bfc33e5c",
+   "7471ec82aa09805756b419eb39e502340aa20128052cf856d7cdcbc0edda3cb5",
+   "b4d35969b0babaf227df90bdeef3bdc22222cd472cadaae9c4a0bca53bb44101"
+  ],
+  "300": [
+   "fc64e94794cbbd36495fe9994bb0eda5813ae4b94741cb297ded153c88dbb8db",
+   "0c9d36892b9cda8faf57ccbf565c4389ca183592dcb43f1877efb1cb37a731ed",
+   "6510b71a3699349f985a2458fa56ff85e1c947cf1868b613ab95d39a476f1a3c",
+   "cca6710dbf69937d3554bbd08b0fc4778aa25f3dfab54a3a5bd46df9e9a78604",
+   "b50c471c66dafd8e1934667b4697cf9b5c906954933eda55ce200be38fb8064b",
+   "8f25d1e5542b7c295a5ae2bd49b8ba6cd76da8c3083a551844524f73508ff61e",
+   "dbf895b022737503fcbffd7a64b8358e92eeb5f24b0ea78060dc22e13966830f"
+  ],
+  "600": [
+   "f81d80191778a0fa026da03d83f80e48cdd45729d010a502d73ce1fc99ca6087",
+   "a544f8f74d947125263b74e037a67340baca1a80b5c593139af4e557f28271c4",
+   "4d2d0c04220090e7306a51289281708ef258d39d46ec3665d9e71be48077f244",
+   "5110a05cba9fef289233d4fca77bf5c1c284f4e117493eb5ae12d6ed19a4aad7",
+   "dacd4e88393a0d6955dbac2c412a914c261dad1db15cf32c53e3ab76aeb3a2d3",
+   "d35f779e08de5f772578f4efe74ccbacc418b55020ca82fcfce7cf207ceae102",
+   "e30ee86f3b6cbf66097f0bd8061c6f8f2a83d416ec03be05469273f4cd1d8af0"
+  ]
+ }
+}
