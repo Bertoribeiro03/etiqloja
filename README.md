@@ -32,12 +32,17 @@ Organize etiquetas de transporte, DANFEs simplificadas e listas de embalagem em 
 
 O EtiqLoja nasceu de uma necessidade real de expedição no e-commerce: reduzir o trabalho manual de organizar documentos de cada pedido, mantendo os dados localmente. É gratuito e de código aberto, com interface em português e funcionamento normal offline.
 
+
+> [!IMPORTANT]
+> **Compatibilidade atual — TikTok Shop Brasil.** O EtiqLoja 7.0.1 foi desenvolvido especificamente para os PDFs originais de expedição exportados do TikTok Shop Brasil, com base em testes reais nessa plataforma. Shopee, Mercado Livre e outros marketplaces ainda não foram testados nem homologados. Integrações futuras poderão ampliar a compatibilidade; quem quiser experimentar outros formatos deve realizar testes isolados, sem garantia de leitura correta e sem utilizar documentos não conferidos para despachar pedidos. O EtiqLoja é independente e não possui vínculo oficial com o TikTok Shop.
+
 ## 🧭 Acesso rápido
 
 | Quero... | Acessar |
 |---|---|
 | Baixar a versão atual | [Instalador Windows x64](https://github.com/Bertoribeiro03/etiqloja/releases/download/v7.0.1/EtiqLoja-7.0.1-x64.exe) |
 | Instalar e atualizar | [Guia de instalação](INSTALACAO.md) |
+| Ver o fluxo do TikTok Shop | [Da exportação à impressão](#fluxo-tiktok-shop) |
 | Aprender a usar | [Manual do usuário](src/MANUAL.md) |
 | Ver mudanças | [Histórico de versões](HISTORICO.md) |
 | Desenvolver e contribuir | [Guia de desenvolvimento](DESENVOLVIMENTO.md) |
@@ -54,6 +59,115 @@ O EtiqLoja nasceu de uma necessidade real de expedição no e-commerce: reduzir 
 - **Interface:** temas claro e escuro, histórico local, diagnóstico e Central de Ajuda com códigos de erro e orientações.
 - **Atualizações:** consulta manual ao GitHub Releases, sem instalação automática.
 - **Privacidade:** funcionamento normal local, sem cadastro próprio, telemetria ou envio automático de documentos.
+
+
+<a id="fluxo-tiktok-shop"></a>
+
+## 🗺️ Da exportação à impressão — passo a passo
+
+<div align="center">
+
+<img src="docs/fluxo-tiktok-shop.svg" alt="Infográfico com oito etapas do TikTok Shop ao EtiqLoja: exportação, download, importação, conferência, organização, prévia, impressão e expedição" width="760" />
+
+</div>
+
+**Fluxo validado com o TikTok Shop Brasil.** Comece com os PDFs originais, sem editar, recortar ou reorganizar suas páginas antes de importá-los.
+
+```mermaid
+flowchart TD
+    A["1. TikTok Shop: configurar documentos"] --> B["2. Gerar e baixar os PDFs do mesmo lote"]
+    B --> D["3. EtiqLoja: importar os arquivos juntos"]
+    D --> E["4. Ler, associar e conferir rastreios e documentos"]
+    E --> F{"Existem pendências?"}
+    F -->|Sim| G["Corrigir na origem e conferir novamente"]
+    G --> D
+    F -->|Não| H["5. Escolher como organizar as etiquetas"]
+    H --> I["6. Conferir a prévia; gerar PDF se desejar"]
+    I --> K["7. Configurar impressora, papel e cópias"]
+    K --> L["8. Confirmar, imprimir e conferir no papel"]
+    classDef inicio fill:#167D63,color:#fff,stroke:#11614c
+    classDef alerta fill:#B45309,color:#fff,stroke:#92400e
+    class A,L inicio
+    class F,G alerta
+```
+
+### 1. 📲 Configure a exportação no TikTok Shop
+
+No Seller Center, selecione os pedidos que deseja expedir e abra as **Opções de formato de documento**. Use a configuração validada:
+
+| Opção | Configuração recomendada |
+|---|---|
+| Etiqueta de envio | A6 |
+| Lista de embalagem (quando utilizada) | A6 |
+| NF-e / DANFE simplificado | A6 |
+| Layout da etiqueta de envio e lista de embalagem | **Imprimir em 2 páginas** |
+| Formato de arquivo | **PDF** |
+
+A lista de seleção é opcional na operação do TikTok Shop; não é uma fonte de importação validada no EtiqLoja. A lista de embalagem também é opcional, conforme o modo de documentos selecionado no aplicativo.
+
+### 2. 📥 Gere e baixe os documentos
+
+Conclua a criação e o download dos PDFs referentes aos **mesmos pedidos**:
+
+- **PDF de expedição:** etiqueta de envio (transporte), acompanhada da lista de embalagem quando escolhida. Com o layout de duas páginas, cada documento fica em sua página.
+- **PDF fiscal:** DANFE simplificado (NF-e) dos mesmos pedidos.
+
+Guarde os dois arquivos originais. Não confunda o DANFE com o XML da nota fiscal, nem misture lotes diferentes.
+
+### 3. 📂 Importe os PDFs no EtiqLoja
+
+Abra a área **Etiquetas** e clique em **Adicionar PDFs** (Ctrl+O), ou arraste os arquivos para a área de importação. Você pode selecionar os dois PDFs juntos, de uma só vez.
+
+Por padrão, as opções **Transporte**, **DANFE** e **Lista** vêm marcadas. Se não exportou a lista de embalagem, desmarque **Lista** antes da conferência. Sem ela, as unidades e peças não são apuradas. As opções permitem selecionar individualmente os documentos que entrarão na validação e na saída; retirar o DANFE da impressão não dispensa as obrigações fiscais.
+
+### 4. 🔍 Leia e confira os pedidos
+
+O EtiqLoja identifica os documentos pelas informações e rastreios encontrados nos PDFs, associa as páginas de cada volume e utiliza OCR local quando necessário. Confira os pedidos e volumes reconhecidos, documentos associados, SKU, variações, unidades comerciais e quantidade de peças quando esses dados estiverem disponíveis.
+
+Se houver documentos ausentes, códigos ilegíveis, duplicidades, divergências ou associações ambíguas, revise os avisos e corrija os arquivos de origem. Não aprove um pedido por suposição.
+
+### 5. 🧩 Escolha como organizar as etiquetas
+
+- **Unificado (padrão):** etiqueta de transporte e DANFE em uma folha; a lista de embalagem acompanha quando houver espaço e legibilidade. Com três ou mais linhas distintas de produto/variação, ou espaço insuficiente, a lista completa passa para a página complementar do mesmo volume.
+- **Separar:** marque a opção **Separar** para gerar os documentos em páginas individuais, agrupados por volume.
+
+| Exemplo de pedido | Como fica a saída no modo unificado |
+|---|---|
+| Uma ou duas linhas distintas de produto | Lista na folha principal se couber com segurança. |
+| Três ou mais produtos/variações distintos | Lista completa na folha complementar, logo após a etiqueta do volume. |
+| Várias peças do mesmo SKU e variação | Podem pertencer à mesma linha; confira a quantidade reconhecida. |
+
+O número de peças não é necessariamente igual ao número de linhas ou kits comprados. Confira a lista original para separar corretamente a mercadoria.
+
+O formato de referência já vem preparado em **100 × 150 mm (10 × 15 cm)**. Você não precisa montar a etiqueta manualmente.
+
+### 6. 👁️ Confira a prévia e ajuste se necessário
+
+Navegue pelas páginas, revise dados, códigos de barras, QR Codes, orientação e margens. Se precisar, use **Gerar PDF** para salvar o documento conferido ou abra **Impressão e PDF** (Ctrl+P) para ajustar a impressão.
+
+### 7. 🖨️ Configure a impressão
+
+Selecione a impressora instalada no Windows e confira papel, orientação, resolução, páginas ou volumes e quantidade de cópias. O papel recomendado é **100 × 150 mm**, com escala **Tamanho real (100%)** e impressão em um lado, sem frente e verso.
+
+Os ajustes de papel e escala podem ser personalizados conforme as opções e limites da impressora. Salve o perfil se desejar reutilizá-lo. Para outros tamanhos, confira cuidadosamente a prévia e faça uma prova física antes de imprimir um lote.
+
+### 8. ✅ Confirme e finalize a expedição
+
+Revise a impressão antes de confirmar o envio à impressora. Se houver aviso de falha, papel, conexão ou tampa, verifique a condição e a fila antes de reenviar.
+
+Na primeira utilização, imprima uma página de teste e confira fisicamente a leitura dos códigos, a legibilidade e os dados. Depois da aprovação, imprima os volumes desejados, associe cada etiqueta ao pacote correspondente e siga a expedição.
+
+### Checklist antes de despachar
+
+- [ ] PDFs originais referentes ao mesmo lote.
+- [ ] Rastreios e documentos associados corretamente, sem pendências nos volumes que serão enviados.
+- [ ] Produtos, variações e quantidades conferidos quando a lista estiver selecionada.
+- [ ] Prévia legível, papel e orientação corretos.
+- [ ] Códigos conferidos na etiqueta física; etiquetas complementares junto dos respectivos pacotes.
+
+Se precisar de ajuda, consulte o [manual](src/MANUAL.md), a Central de Ajuda do programa ou [abra um chamado](https://github.com/Bertoribeiro03/etiqloja/issues) com informações fictícias ou devidamente anonimizadas.
+
+> **Dica:** não é necessário instalar ferramentas de captura USB para imprimir. Para o monitoramento experimental da Tomate MDK-006, consulte a seção abaixo.
 
 ## 🖨️ Monitoramento de impressora — pesquisa própria do EtiqLoja
 

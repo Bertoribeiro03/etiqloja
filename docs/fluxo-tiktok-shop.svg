@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1500" viewBox="0 0 960 1500" role="img" aria-labelledby="title desc">
+<title id="title">EtiqLoja — da exportação à impressão</title>
+<desc id="desc">Oito etapas do fluxo validado com o TikTok Shop Brasil, da configuração A6 em PDF até a expedição.</desc>
+<rect width="960" height="1500" rx="34" fill="#102C2D"/>
+<rect x="28" y="28" width="904" height="144" rx="22" fill="#167D63"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#FFFFFF">
+<text x="62" y="72" font-size="20" font-weight="700" letter-spacing="4">ETIQLOJA · 7.0.1</text>
+<text x="62" y="120" font-size="40" font-weight="700">Da exportação à impressão</text>
+<text x="62" y="150" font-size="22">Fluxo validado — TikTok Shop Brasil</text>
+</g>
+<path d="M82 208 V1374" stroke="#599A87" stroke-width="4" stroke-linecap="round"/>
+<rect x="124" y="190" width="808" height="132" rx="20" fill="#F6FAF8" />
+<circle cx="82" cy="256" r="35" fill="#167D63" stroke="#C2E6DB" stroke-width="2"/>
+<text x="82" y="264" font-family="Segoe UI,Arial,sans-serif" font-size="24" text-anchor="middle" fill="#fff" font-weight="700">01</text>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="152" y="218" fill="#167D63" font-size="17" font-weight="700" letter-spacing="2">EXPORTAÇÃO</text>
+<text x="152" y="251" fill="#102C2D" font-size="29" font-weight="700">Configurar o TikTok Shop</text>
+<text x="152" y="281" fill="#234847" font-size="23">A6 • PDF • imprimir em 2 páginas</text>
+<text x="152" y="306" fill="#475D5B" font-size="20">Selecionar os pedidos do mesmo lote.</text>
+</g>
+<rect x="124" y="340" width="808" height="132" rx="20" fill="#F6FAF8" />
+<circle cx="82" cy="406" r="35" fill="#167D63" stroke="#C2E6DB" stroke-width="2"/>
+<text x="82" y="414" font-family="Segoe UI,Arial,sans-serif" font-size="24" text-anchor="middle" fill="#fff" font-weight="700">02</text>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="152" y="368" fill="#167D63" font-size="17" font-weight="700" letter-spacing="2">DOWNLOAD</text>
+<text x="152" y="401" fill="#102C2D" font-size="29" font-weight="700">Baixar os documentos originais</text>
+<text x="152" y="431" fill="#234847" font-size="23">Etiqueta + lista (opcional) e DANFE</text>
+<text x="152" y="456" fill="#475D5B" font-size="20">Guarde os PDFs sem editar as páginas.</text>
+</g>
+<rect x="124" y="490" width="808" height="132" rx="20" fill="#F6FAF8" />
+<circle cx="82" cy="556" r="35" fill="#167D63" stroke="#C2E6DB" stroke-width="2"/>
+<text x="82" y="564" font-family="Segoe UI,Arial,sans-serif" font-size="24" text-anchor="middle" fill="#fff" font-weight="700">03</text>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="152" y="518" fill="#167D63" font-size="17" font-weight="700" letter-spacing="2">IMPORTAÇÃO</text>
+<text x="152" y="551" fill="#102C2D" font-size="29" font-weight="700">Adicionar os dois PDFs</text>
+<text x="152" y="581" fill="#234847" font-size="23">Etiquetas → Adicionar PDFs (Ctrl+O)</text>
+<text x="152" y="606" fill="#475D5B" font-size="20">Selecione ambos de uma vez.</text>
+</g>
+<rect x="124" y="640" width="808" height="132" rx="20" fill="#F6FAF8" />
+<circle cx="82" cy="706" r="35" fill="#B45309" stroke="#C2E6DB" stroke-width="2"/>
+<text x="82" y="714" font-family="Segoe UI,Arial,sans-serif" font-size="24" text-anchor="middle" fill="#fff" font-weight="700">04</text>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="152" y="668" fill="#167D63" font-size="17" font-weight="700" letter-spacing="2">CONFERÊNCIA</text>
+<text x="152" y="701" fill="#102C2D" font-size="29" font-weight="700">Ler e validar os documentos</text>
+<text x="152" y="731" fill="#234847" font-size="23">Rastreios, volumes, SKUs e quantidades</text>
+<text x="152" y="756" fill="#475D5B" font-size="20">Se houver pendência, corrija a origem.</text>
+</g>
+<rect x="124" y="790" width="808" height="132" rx="20" fill="#F6FAF8" />
+<circle cx="82" cy="856" r="35" fill="#167D63" stroke="#C2E6DB" stroke-width="2"/>
+<text x="82" y="864" font-family="Segoe UI,Arial,sans-serif" font-size="24" text-anchor="middle" fill="#fff" font-weight="700">05</text>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="152" y="818" fill="#167D63" font-size="17" font-weight="700" letter-spacing="2">ORGANIZAÇÃO</text>
+<text x="152" y="851" fill="#102C2D" font-size="29" font-weight="700">Escolher o modo de saída</text>
+<text x="152" y="881" fill="#234847" font-size="23">Unificado ou Separar</text>
+<text x="152" y="906" fill="#475D5B" font-size="20">Lista complementar quando necessário.</text>
+</g>
+<rect x="124" y="940" width="808" height="132" rx="20" fill="#F6FAF8" />
+<circle cx="82" cy="1006" r="35" fill="#167D63" stroke="#C2E6DB" stroke-width="2"/>
+<text x="82" y="1014" font-family="Segoe UI,Arial,sans-serif" font-size="24" text-anchor="middle" fill="#fff" font-weight="700">06</text>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="152" y="968" fill="#167D63" font-size="17" font-weight="700" letter-spacing="2">PRÉVIA</text>
+<text x="152" y="1001" fill="#102C2D" font-size="29" font-weight="700">Revisar e gerar PDF</text>
+<text x="152" y="1031" fill="#234847" font-size="23">Confira dados, margens e códigos</text>
+<text x="152" y="1056" fill="#475D5B" font-size="20">Formato padrão: 10 × 15 cm.</text>
+</g>
+<rect x="124" y="1090" width="808" height="132" rx="20" fill="#F6FAF8" />
+<circle cx="82" cy="1156" r="35" fill="#167D63" stroke="#C2E6DB" stroke-width="2"/>
+<text x="82" y="1164" font-family="Segoe UI,Arial,sans-serif" font-size="24" text-anchor="middle" fill="#fff" font-weight="700">07</text>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="152" y="1118" fill="#167D63" font-size="17" font-weight="700" letter-spacing="2">IMPRESSÃO</text>
+<text x="152" y="1151" fill="#102C2D" font-size="29" font-weight="700">Escolher a impressora e o papel</text>
+<text x="152" y="1181" fill="#234847" font-size="23">100% • orientação • páginas • cópias</text>
+<text x="152" y="1206" fill="#475D5B" font-size="20">Ajuste conforme o equipamento.</text>
+</g>
+<rect x="124" y="1240" width="808" height="132" rx="20" fill="#D6F4E7" />
+<circle cx="82" cy="1306" r="35" fill="#167D63" stroke="#C2E6DB" stroke-width="2"/>
+<text x="82" y="1314" font-family="Segoe UI,Arial,sans-serif" font-size="24" text-anchor="middle" fill="#fff" font-weight="700">08</text>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="152" y="1268" fill="#167D63" font-size="17" font-weight="700" letter-spacing="2">EXPEDIÇÃO</text>
+<text x="152" y="1301" fill="#102C2D" font-size="29" font-weight="700">Confirmar e conferir no papel</text>
+<text x="152" y="1331" fill="#234847" font-size="23">Faça uma prova antes do lote</text>
+<text x="152" y="1356" fill="#475D5B" font-size="20">Associe cada etiqueta ao pacote certo.</text>
+</g>
+<rect x="28" y="1405" width="904" height="67" rx="18" fill="#173D3B"/>
+<text x="480" y="1433" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="19" fill="#D6F4E7" font-weight="700">Conferência, segurança e organização do início ao fim.</text>
+<text x="480" y="1458" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="18" fill="#E6F3EF">Outros marketplaces ainda não foram validados.</text>
+</svg>
