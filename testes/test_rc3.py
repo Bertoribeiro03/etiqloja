@@ -29,6 +29,7 @@ class Atualizacao(unittest.TestCase):
     def test_produto_e_familia(self):
         self.assertEqual(self.prop["UpgradeCode"], "{A1D3F647-5E5B-48D9-B3FD-C1D1BA17955B}")
         self.assertNotEqual(self.prop["ProductCode"], "{5653270D-4853-5569-AE72-69D154F70B59}")
+        self.assertNotEqual(self.prop["ProductCode"], "{771CA6F2-AF31-5060-843F-BD32D9EA85D8}")
         self.assertEqual(self.prop["ProductCode"], self.reg["ProductCode"])
         self.assertEqual(self.prop["ProductVersion"], "7.0.1")
         self.assertEqual(self.reg["DisplayVersion"], self.prop["ProductVersion"])
@@ -59,7 +60,7 @@ class Atualizacao(unittest.TestCase):
         self.assertIn(r"licenses\juridico\Licencas_Terceiros\Bibliotecas\zxing-cpp-3.2.2\licenses\AVISOS.txt",self.tree)
 
     def test_versoes_reais(self):
-        self.assertEqual(len(self.pe), 277)
+        self.assertEqual(len(self.pe), 280)
         perfis = set()
         for i, p in enumerate(sorted(map(Path, self.tree)), 1):
             declarado = self.pe[f"F{i:05d}"]

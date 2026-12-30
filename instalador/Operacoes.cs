@@ -95,10 +95,11 @@ internal static class Operacoes {
         else {
             string codigo=Registro("ProductCode");
             string versao=Registro("DisplayVersion");
-            // Permitir somente os dois pacotes internos anteriores de mesma versão.
+            // Permitir somente os pacotes internos anteriores de mesma versão.
             bool anterior701=Pacote.Versao=="7.0.1" && versao=="7.0.1" &&
                 (codigo=="{9F3FD365-1BD8-5844-BF50-2AB57C4051FF}" ||
-                 codigo=="{8B60A366-FDC1-5B84-87A6-3B065759D9A2}");
+                 codigo=="{8B60A366-FDC1-5B84-87A6-3B065759D9A2}" ||
+                 codigo=="{771CA6F2-AF31-5060-843F-BD32D9EA85D8}");
             Exigir(codigo==Pacote.Produto || (!remover && (anterior701 ||
                 new Version(versao)<new Version(Pacote.Versao))),"Versão diferente. Use o assistente correspondente.");
             if(Directory.Exists(dir))ConferirArvore(dir);

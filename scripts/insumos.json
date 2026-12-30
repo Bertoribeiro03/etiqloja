@@ -1,12 +1,12 @@
 {
- "src/acervo.py": "093612c47fceb1202167d56263d89dd47c352b187cd0f77fd712e6d0de103ced",
+ "src/acervo.py": "f2acc28a666bf5c3c7d6cf1d8e08dac66154b03443984b2abef552c375d41dfa",
  "src/ajuda.py": "025e6bd54b9548f2d6ae8ebbc0abd583cf31c9e48af7d2429d6cd3a12bc80541",
  "src/app.py": "73f8134c5f0ad96e98503ad1f7df1553320037917710f04e0a38fadb104ebdac",
  "src/assets/EtiqLoja_banner_jornada.png": "284eb26d92208e90a9e77eae90d96f6a4216a298d43145502aee6e4614ded52a",
  "src/assets/EtiqLoja_icone_realista_512.png": "11eb37141208f5c77ae39d98a7d7b09c54897c907a376f492a0433f7d0a99f80",
  "src/assets/EtiqLoja_icone_realista_Windows.ico": "e30519a8780f2e6ac6402fa0297a1a694fbbd9a3d8679c57db455d83b61db805",
  "src/assets/EtiqLoja_logo_realista_2048.png": "914fb337e0ed855f86418d4bed8435e42477da1688e86f47f64bb5725c8776b5",
- "src/assets/juridico/EtiqLoja_Creditos.md": "35fcd463d340ae1af54098b2d0089b3e4b503f9013e21193d9f633b3472cc22b",
+ "src/assets/juridico/EtiqLoja_Creditos.md": "f493828911692433c5f61dcbc61588ba770f07813a0d73b4120f850c1ed0e85c",
  "src/assets/juridico/EtiqLoja_Politica_de_Privacidade.md": "cf724b5df0c58648f6b75cb1ba899d89483b028d9c360a2814f02e3d8acebe77",
  "src/assets/juridico/EtiqLoja_Termos_de_Uso.md": "fd2eccde1769f877524d4a39e06c591a1ec05c3c114a606f7c68d79c3706380c",
  "src/assets/juridico/Licencas_Terceiros/Bibliotecas/pillow-13.0.0/licenses/LICENSE": "988ffe8ab3480b0f4e9a0ab2702bffd73d9fb6b47198043fb3ba101a62fac236",
@@ -49,7 +49,7 @@
  "src/leitor_isolado.py": "d47ab41efa5e8ea3cf79e52ab582c1cc4b0d550c45473b4d9bc2ed45d577fef8",
  "src/leitura.py": "f491e2fd270f4d807a2c5b7924690676ec5955282269f5b97edc7624098e3b11",
  "src/LICENCA_ETIQLOJA.md": "fe90dc580d0caf7cc0fb0bee1d9acd6e41ebd0b66fd86aa7a391814ef8cdb9a2",
- "src/LICENCAS.md": "1a36dc37ceb277ab9e0869825372049d4bed88c9856c1f162fc5bb91f77716d0",
+ "src/LICENCAS.md": "c52e251e26cba85a1edc7ac6a1e1ee389c6600d370cff1fcb87054b80bdb7c42",
  "src/LICENSE": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6",
  "src/limites_windows.py": "3a303ad5e0ffb55d408146c44c94e9f3ff6308cb89476495cdae37b392fbbae9",
  "src/lote.py": "6e0945e5afa80a49f53f37d0855283a5589d5c3b39515d7adcd55db64501a879",
@@ -273,5 +273,8 @@
  "runtime/select.pyd": "6aa944f87aef99f4d18f8cb08d500cfd3fea47024154170dcf738aea002e0a74",
  "runtime/sqlite3.dll": "2315ad5697237a82f2ff20be34325b09cbbb9b5d6d48c87105c859b8b6a80300",
  "runtime/unicodedata.pyd": "e1345238a5b416e81a316d823b3c6d464acbdcfc02fcda169278b3996fa6fcbc",
- "runtime/zlib1.dll": "728c92aa3c75bcb26e24968af16921f0720b9fdc22839acf6daa940a749832f1"
+ "runtime/zlib1.dll": "728c92aa3c75bcb26e24968af16921f0720b9fdc22839acf6daa940a749832f1",
+ "src/assets/juridico/Licencas_Terceiros/Atribuicoes/Python-Windows.txt": "8aba1c42210a108c41b6eea6fd3b97c4672b73583a76c0cea0abc2ce488207af",
+ "src/assets/juridico/Licencas_Terceiros/Atribuicoes/Qt-terceiros.txt": "31120b22f2d57013bf5148b599bea563f01de855b44874bb8af4012202824234",
+ "src/assets/juridico/Licencas_Terceiros/Atribuicoes/MuPDF-terceiros.txt": "4889460e64064fca6dbdf42239dd374145ed92a9ed668cb73b8d529d1123c530"
 }

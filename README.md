@@ -4,6 +4,8 @@
 
 **Versão 7.0.1** para Windows x64. Consulte os [Releases](https://github.com/Bertoribeiro03/etiqloja/releases) para obter a versão estável disponível.
 
+[Fontes correspondentes e avisos das bibliotecas](FONTES.md) · [Instalação e pré-requisitos](INSTALACAO.md)
+
 ## O que o programa faz
 - Importa PDFs e utiliza leitura de texto, imagem e OCR local quando necessário; associa documentos por rastreio, aponta divergências e evita associações incertas.
 - Modo unificado: composição em 100 × 150 mm, preservando a etiqueta de envio e o DANFE; a lista inteira passa a páginas complementares para três ou mais linhas distintas ou falta de espaço.
