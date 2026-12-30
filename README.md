@@ -1,27 +1,111 @@
-# EtiqLoja V7
+<div align="center">
 
-**Sua expedição, mais simples.** Aplicativo desktop para Windows x64 que organiza documentos de expedição de e-commerce: etiqueta de transporte, DANFE simplificada e lista de embalagem, com conferência por rastreio, prévia e geração de PDF.
+<img src="src/assets/EtiqLoja_icone_realista_512.png" alt="Ícone do EtiqLoja" width="150" />
 
-**Versão 7.0.1** para Windows x64. Consulte os [Releases](https://github.com/Bertoribeiro03/etiqloja/releases) para obter a versão estável disponível.
+# ETIQLOJA
 
-[Fontes correspondentes e avisos das bibliotecas](FONTES.md) · [Instalação e pré-requisitos](INSTALACAO.md)
+### Sua expedição, mais simples.
 
-## O que o programa faz
-- Importa PDFs e utiliza leitura de texto, imagem e OCR local quando necessário; associa documentos por rastreio, aponta divergências e evita associações incertas.
-- Modo unificado: composição em 100 × 150 mm, preservando a etiqueta de envio e o DANFE; a lista inteira passa a páginas complementares para três ou mais linhas distintas ou falta de espaço.
-- Modo Separar: etiqueta de envio e DANFE em folhas individuais de 100 × 150 mm em retrato, com proporção e margens; lista de embalagem independente.
-- Prévia, seleção de páginas ou volumes, geração de PDF, histórico, diagnóstico, temas claro/escuro, confirmação e avisos antes da impressão.
-- Monitoramento Windows e leitura USB opcional da MDK-006 em condições verificadas. O estado do driver não comprova saída física.
-- Verificação manual da última versão estável pelo GitHub. Sem downloads automáticos ou envio de documentos.
+**📦 Organização • 🖨️ Impressão • 🚚 Expedição**
 
-## Instalação
-Consulte [Instalação](INSTALACAO.md) e [Manual](src/MANUAL.md). Antes de baixar, confirme a tag, a origem, a assinatura (quando disponível) e o SHA-256 do arquivo. Cada Release identifica o instalador fornecido, a integridade do arquivo e a versão correspondente.
+Organize etiquetas de transporte, DANFEs simplificadas e listas de embalagem em uma única solução local para Windows.
 
-## Código e construção
-O pacote inclui Python. É necessário ter o Microsoft Visual C++ v14 Redistributable x64 instalado. Consulte os [pré-requisitos](INSTALACAO.md). Para desenvolver, use a versão e os hashes definidos nos arquivos de dependências do código correspondente; consulte o [guia de desenvolvimento](DESENVOLVIMENTO.md), os scripts de construção e testes. Não use PDFs reais para testes públicos. A amostra sintética é destinada apenas a validação, nunca à expedição. Consulte os scripts e as instruções de construção correspondentes à versão distribuída.
+[![Baixar instalador](https://img.shields.io/badge/BAIXAR-Windows%20x64-167D63?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Bertoribeiro03/etiqloja/releases/download/v7.0.1/EtiqLoja-7.0.1-x64.exe)
+[![Manual](https://img.shields.io/badge/MANUAL-Como%20usar-2563EB?style=for-the-badge)](src/MANUAL.md)
+[![Instalação](https://img.shields.io/badge/INSTALAÇÃO-Requisitos-475569?style=for-the-badge)](INSTALACAO.md)
+[![Releases](https://img.shields.io/badge/RELEASES-Versões-7C3AED?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Bertoribeiro03/etiqloja/releases)
 
-## Dados e suporte
-O fluxo normal é local e independe de contas de IA. A opção de verificar atualizações usa internet; o GitHub recebe dados de conexão. O aplicativo não emite notas fiscais, não confirma status fiscal e não substitui a conferência física. Contato: etiqloja@gmail.com. Não envie dados de compradores.
+[![Histórico](https://img.shields.io/badge/HISTÓRICO-O%20que%20mudou-0E7490?style=for-the-badge)](HISTORICO.md)
+[![Licença](https://img.shields.io/badge/LICENÇAS-Créditos-475569?style=for-the-badge)](src/LICENCAS.md)
+[![Suporte](https://img.shields.io/badge/SUPORTE-Reportar%20erro-B45309?style=for-the-badge)](https://github.com/Bertoribeiro03/etiqloja/issues)
 
-## Licença
-O código próprio é licenciado sob AGPL-3.0-only. Preserve os avisos e o texto integral da licença. As dependências possuem licenças próprias. Consulte [Licenças](src/LICENCAS.md), [Créditos](src/assets/juridico/EtiqLoja_Creditos.md), [Termos](src/assets/juridico/EtiqLoja_Termos_de_Uso.md), [Privacidade](src/assets/juridico/EtiqLoja_Politica_de_Privacidade.md) e [Histórico](HISTORICO.md).
+![Windows x64](https://img.shields.io/badge/Windows-x64-0078D4)
+![Versão](https://img.shields.io/badge/Versão-7.0.1-167D63)
+![Licença](https://img.shields.io/badge/Licença-AGPL--3.0-805AD5)
+![Modo de operação](https://img.shields.io/badge/Processamento-Local-1F2937)
+
+<img src="src/assets/EtiqLoja_banner_jornada.png" alt="EtiqLoja — da etiqueta à entrega" width="760" />
+
+</div>
+
+## 📦 Visão geral
+
+O EtiqLoja nasceu de uma necessidade real de expedição no e-commerce: reduzir o trabalho manual de organizar documentos de cada pedido, mantendo os dados localmente. É gratuito e de código aberto, com interface em português e funcionamento normal offline.
+
+## 🧭 Acesso rápido
+
+| Quero... | Acessar |
+|---|---|
+| Baixar a versão atual | [Instalador Windows x64](https://github.com/Bertoribeiro03/etiqloja/releases/download/v7.0.1/EtiqLoja-7.0.1-x64.exe) |
+| Instalar e atualizar | [Guia de instalação](INSTALACAO.md) |
+| Aprender a usar | [Manual do usuário](src/MANUAL.md) |
+| Ver mudanças | [Histórico de versões](HISTORICO.md) |
+| Desenvolver e contribuir | [Guia de desenvolvimento](DESENVOLVIMENTO.md) |
+| Consultar fontes e licenças | [Fontes correspondentes](FONTES.md) · [Licenças](src/LICENCAS.md) |
+| Reportar erro | [Issues](https://github.com/Bertoribeiro03/etiqloja/issues) |
+
+## ✨ Principais funcionalidades
+
+- **Importação e conferência:** leitura de PDFs, imagens e OCR local quando necessário; associação por rastreio, verificação de inconsistências e identificação de duplicidades.
+- **Modo unificado:** etiqueta de transporte e DANFE em 100 × 150 mm, com lista de embalagem na mesma página quando houver espaço e condições de legibilidade. Três ou mais linhas distintas ou falta de espaço levam a lista completa à página complementar.
+- **Modo Separar:** etiqueta de envio e DANFE em páginas individuais de 100 × 150 mm, com lista independente.
+- **Prévia e PDF:** navegação por páginas, seleção de volumes, conferência e exportação.
+- **Impressão:** seleção de impressora, cópias, avisos e confirmação prévia do operador.
+- **Interface:** temas claro e escuro, histórico local, diagnóstico e Central de Ajuda com códigos de erro e orientações.
+- **Atualizações:** consulta manual ao GitHub Releases, sem instalação automática.
+- **Privacidade:** funcionamento normal local, sem cadastro próprio, telemetria ou envio automático de documentos.
+
+## 🖨️ Monitoramento de impressora — pesquisa própria do EtiqLoja
+
+> [!IMPORTANT]
+> Recurso experimental. A leitura avançada via USB foi validada somente em uma unidade da impressora térmica **Tomate MDK-006**. Não há homologação para outros modelos ou garantia de comportamento igual em todas as unidades.
+
+O monitoramento nasceu de uma investigação prática do próprio projeto EtiqLoja. Foram comparadas as informações disponíveis no Windows com o comportamento real da impressora em testes controlados, incluindo os estados de tampa aberta, tampa fechada e desconexão. A partir dessas observações, desenvolvemos uma integração própria para apresentar o estado observado e avisos ao operador.
+
+**Status do recurso:** em validação contínua. A detecção depende do dispositivo, driver e condições de conexão. Não é preciso instalar ferramentas de captura USB para o uso normal. Outros modelos podem fornecer apenas o estado reportado pelo Windows. Nenhuma leitura de status substitui a conferência física da impressão.
+
+**Uma inovação desenvolvida no próprio EtiqLoja, em caráter experimental.** A pesquisa, a concepção da integração e o trabalho de implementação são próprios do projeto; não constituem alegação de patente registrada ou compatibilidade universal.
+
+## ⚙️ Instalação
+
+1. Acesse a [versão publicada](https://github.com/Bertoribeiro03/etiqloja/releases/tag/v7.0.1) e baixe o EXE.
+2. Confira a integridade com o SHA-256 publicado no mesmo Release. O instalador atual não possui assinatura Authenticode; mantenha as proteções do Windows ativas.
+3. Tenha o Microsoft Visual C++ v14 Redistributable x64 14.51.36247 ou superior da série 14. Se necessário, [obtenha o runtime oficial da Microsoft](https://aka.ms/vc14/vc_redist.x64.exe) separadamente.
+4. Instale em Windows x64 com .NET Framework 4.8 e Windows Installer. Para OCR, confirme o recurso de idioma do Windows. Python já acompanha o programa.
+5. Faça a primeira importação com arquivos fictícios. Confira a prévia e os códigos antes de imprimir.
+
+[Guia completo de instalação, atualização e desinstalação](INSTALACAO.md).
+
+## 🔒 Segurança, privacidade e limites
+
+O EtiqLoja não emite notas fiscais, não valida automaticamente a situação fiscal dos pedidos e não substitui a conferência dos documentos oficiais. Para expedir, confirme dados, rastreios, margens, códigos e saída física.
+
+A consulta manual de novas versões utiliza internet. Não envie documentos reais, CPF, endereços, rastreios ou chaves fiscais nos chamados públicos.
+
+## 🛠️ Desenvolvimento
+
+O projeto emprega Python, PySide6/Qt, PyMuPDF/MuPDF, Pillow, ZXing-C++ e APIs do Windows. Os scripts de construção, versões fixadas e testes sintéticos estão disponíveis no repositório. O pacote Windows não inclui as DLLs do Visual C++ Redistributable; o runtime é um pré-requisito externo. A distribuição 7.0.1 mantém a mitigação do ImageMath documentada no Release.
+
+[Guia de desenvolvimento](DESENVOLVIMENTO.md) · [Fontes correspondentes](FONTES.md).
+
+## 💡 Autoria, concepção e direitos do projeto
+
+O EtiqLoja é um projeto independente, concebido a partir de uma necessidade real de expedição. A ideia original, a identidade própria, a organização da solução e a pesquisa que deu origem ao monitoramento experimental fazem parte da história de desenvolvimento do projeto.
+
+© 2026 EtiqLoja. Os direitos autorais sobre os elementos próprios, na medida em que pertencem ao titular do projeto, são preservados. O código próprio é disponibilizado sob AGPL-3.0-only: qualquer pessoa pode usá-lo, estudá-lo, modificá-lo e redistribuí-lo nos termos dessa licença. A marca e as artes têm tratamento separado, e os componentes de terceiros mantêm os direitos e licenças de seus respectivos autores.
+
+## 📚 Licenças e suporte
+
+Código próprio sob [AGPL-3.0-only](src/LICENSE). Cada dependência conserva seus avisos e licença originais. A documentação e os arquivos de código-fonte correspondentes são disponibilizados gratuitamente.
+
+[Licenças](src/LICENCAS.md) · [Créditos](src/assets/juridico/EtiqLoja_Creditos.md) · [Termos de uso](src/assets/juridico/EtiqLoja_Termos_de_Uso.md) · [Privacidade](src/assets/juridico/EtiqLoja_Politica_de_Privacidade.md)
+
+**Contato:** etiqloja@gmail.com
+
+---
+
+<div align="center">
+
+**📦 EtiqLoja · Da etiqueta à entrega 🚚**
+
+</div>\n
