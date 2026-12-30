@@ -188,7 +188,7 @@ O monitoramento nasceu de uma investigação prática do próprio projeto EtiqLo
 1. Acesse a [versão publicada](https://github.com/Bertoribeiro03/etiqloja/releases/tag/v7.0.1) e baixe o EXE.
 2. Confira a integridade com o SHA-256 publicado no mesmo Release. O instalador atual não possui assinatura Authenticode; mantenha as proteções do Windows ativas.
 3. Tenha o Microsoft Visual C++ v14 Redistributable x64 14.51.36247 ou superior da série 14. Se necessário, [obtenha o runtime oficial da Microsoft](https://aka.ms/vc14/vc_redist.x64.exe) separadamente.
-4. Instale em Windows x64 com .NET Framework 4.8 e Windows Installer. Para OCR, confirme o recurso de idioma do Windows. Python já acompanha o programa.
+4. Instale em Windows x64 com .NET Framework 4.8 e Windows Installer. Caso o .NET Framework ainda não esteja instalado, acesse o [download oficial do .NET Framework 4.8 (Microsoft)](https://dotnet.microsoft.com/pt-br/download/dotnet-framework/net48) e escolha **Runtime** (tempo de execução), não o pacote de desenvolvedor. Se a versão compatível já estiver instalada, não é necessário baixá-la novamente. Para OCR, confirme o recurso de idioma do Windows. Python já acompanha o programa.
 5. Abra o EtiqLoja, importe os PDFs originais dos pedidos e confira a prévia e os códigos antes de imprimir.
 
 [Guia completo de instalação, atualização e desinstalação](INSTALACAO.md).
