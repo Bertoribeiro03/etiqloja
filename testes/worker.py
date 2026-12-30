@@ -25,6 +25,13 @@ if sys.argv[1]!="--interno":
 root=Path(sys.executable).parent.parent
 assert all(Path(p).resolve().is_relative_to(root) for p in sys.path)
 import isolamento,pymupdf as pdf
+import ssl, sqlite3, PIL.Image, PySide6.QtWidgets, winrt.windows.media.ocr, zxingcpp
+assert Path(zxingcpp.__file__).resolve().is_relative_to(root/"runtime")
+for fmt in (zxingcpp.BarcodeFormat.Code128,zxingcpp.BarcodeFormat.QRCode):
+    code=zxingcpp.create_barcode("123456789012345",fmt)
+    decoded=zxingcpp.read_barcode(zxingcpp.write_barcode_to_image(code,scale=3))
+    assert decoded and decoded.format==fmt and decoded.text=="123456789012345"
+print("7 importações e ciclo de geração/leitura Code128 e QR verificados",flush=True)
 import juridico,marca,versoes
 assert all(juridico.ler(t) for t in juridico.ACERVO)
 assert all((marca.PASTA/n).is_file() for n in marca.ARQUIVOS.values())

@@ -33,7 +33,7 @@ class Publicacoes(TestCase):
         return d
 
     def test_integrais(self):
-        self.assertEqual(len(j.ACERVO),22)
+        self.assertEqual(len(j.ACERVO),23)
         for i,t in enumerate(j.SECOES):
             d=self.tela(i)
             self.assertTrue(d.corpo.isReadOnly())
@@ -50,7 +50,7 @@ class Publicacoes(TestCase):
                 self.assertNotIn("Ferramentas",j.ACERVO[atual][0])
                 if "Commercial.txt" in j.ACERVO[atual][0]:
                     self.assertIn("não adquirida",d.detalhe.text())
-        self.assertEqual(len([p for p in (j.BASE/"assets/juridico").rglob("*") if p.is_file()]),22)
+        self.assertEqual(len([p for p in (j.BASE/"assets/juridico").rglob("*") if p.is_file()]),23)
 
     def test_busca_creditos_e_avisos(self):
         d=self.tela()

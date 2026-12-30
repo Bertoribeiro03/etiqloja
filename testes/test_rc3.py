@@ -49,15 +49,24 @@ class Atualizacao(unittest.TestCase):
         self.assertFalse(any("imagemath" in k.lower() or "_imagingmath" in k.lower() for k in self.tree))
         self.assertIn(r"runtime\packages\PIL\Image.py", self.tree)
 
+    def test_runtime_somente_externo(self):
+        from runtime import dll_vc, imports
+        self.assertNotEqual(self.prop["ProductCode"], "{8B60A366-FDC1-5B84-87A6-3B065759D9A2}")
+        self.assertFalse(any(dll_vc(Path(n).name) for n in self.tree))
+        libs={n for n,_ in imports(msi.R / "runtime/packages/zxingcpp/zxingcpp.pyd")}
+        self.assertIn("python3.dll", libs)
+        self.assertTrue(all(n in {"python3.dll","kernel32.dll"} or n.startswith("api-ms-win-crt-") for n in libs))
+        self.assertIn(r"licenses\juridico\Licencas_Terceiros\Bibliotecas\zxing-cpp-3.2.2\licenses\AVISOS.txt",self.tree)
+
     def test_versoes_reais(self):
-        self.assertEqual(len(self.pe), 284)
+        self.assertEqual(len(self.pe), 277)
         perfis = set()
         for i, p in enumerate(sorted(map(Path, self.tree)), 1):
             declarado = self.pe[f"F{i:05d}"]
             self.assertEqual(declarado, msi.versao_pe(msi.R / p), str(p))
             if declarado:
                 perfis.add(str(p))
-        self.assertEqual(len(perfis), 49)
+        self.assertEqual(len(perfis), 41)
         self.assertTrue({"EtiqLoja.exe", r"uninstall\Remover.exe", r"runtime\pythonw.exe"} <= perfis)
 
     def test_inventario_completo(self):

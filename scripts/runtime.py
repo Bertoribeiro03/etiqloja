@@ -37,13 +37,34 @@ def imports(p):
             yield data[addr:data.index(b"\0",addr)].decode("ascii").lower(),ix==13
             off+=size
 
+def zxing_local(rt):
+    item=json.loads((S/"dependencias.json").read_text("utf8"))["distribuicao"]["zxing-cpp"]
+    roda=V/"preparacao-vc"/item["arquivo"]
+    if not roda.is_file() or roda.resolve()!=roda or digest(roda)!=item["sha256"]:
+        raise ValueError("Roda ZXing ausente ou divergente. Confira scripts/zxing_build.py.")
+    with zipfile.ZipFile(roda) as z:
+        for nome in ("zxingcpp/__init__.py","zxingcpp/zxingcpp.pyd"):
+            p=rt/"packages"/nome
+            p.parent.mkdir(parents=True,exist_ok=True)
+            p.write_bytes(z.read(nome))
+    for dep,_ in imports(p):
+        if dep not in {"kernel32.dll","python3.dll"} and not dep.startswith("api-ms-win-crt-"):
+            raise ValueError("Dependência inesperada do ZXing: "+dep)
+
+def dll_vc(nome):
+    return nome.lower().startswith(("msvcp","vcruntime","concrt","vcomp","vccorlib")) and nome.lower().endswith(".dll")
+
 def audit():
     bins=[p for p in R.rglob("*") if p.suffix.lower() in (".pyd",".dll",".exe")]
     names={p.name.lower() for p in bins}
+    if any(map(dll_vc,names)):
+        raise ValueError("O Visual C++ é pré-requisito externo.")
     info={}
     for p in bins:
         vals={}
         for dep,delay in imports(p):
+            if dll_vc(dep) and dep not in {"msvcp140.dll","msvcp140_1.dll","msvcp140_2.dll","vcruntime140.dll","vcruntime140_1.dll"}:
+                raise ValueError("Rever pré-requisito Visual C++: "+dep)
             tipo=("privado" if dep in names else "Windows/API" if dep.startswith(("api-","ext-")) or
                   (Path(os.environ["WINDIR"])/"System32"/dep).exists() else "verificar")
             vals[dep]=tipo+(" (sob demanda)" if delay else "")
@@ -58,7 +79,7 @@ def montar():
     assert exclusoes=={"pillow":["PIL/ImageMath.py","PIL/_imagingmath.cp315-win_amd64.pyd"]}
     R.mkdir(exist_ok=False)
     rt=R/"runtime"
-    for n in ["python.exe","pythonw.exe","python315.dll","python3.dll","vcruntime140.dll","vcruntime140_1.dll"]:
+    for n in ["python.exe","pythonw.exe","python315.dll","python3.dll"]:
         copiar(PY/n,rt/n)
     for p in (PY/"DLLs").iterdir():
         if p.suffix in (".dll",".pyd") and p.stem not in {"_tkinter","tcl90","tk90","tcl9tk90","libtommath","_remote_debugging","_wmi","winsound"}:
@@ -73,6 +94,9 @@ def montar():
     modules={"QtCore","QtGui","QtWidgets","QtPrintSupport","QtSvg"}
     qt_dll={s.replace("Qt","Qt6")+".dll" for s in modules}
     for item in pacotes:
+        if item["nome"]=="zxing-cpp":
+            zxing_local(rt)
+            continue
         dist=md.distribution(item["nome"])
         omitir=set(exclusoes.get(item["nome"], ()))
         count=0
@@ -84,18 +108,16 @@ def montar():
             if top=="PySide6":
                 if len(rel.parts)==2:
                     if rel.suffix==".pyd" and rel.stem not in modules:continue
-                    if rel.suffix==".dll" and rel.name not in qt_dll|{"pyside6.abi3.dll","msvcp140.dll","msvcp140_1.dll","msvcp140_2.dll","concrt140.dll","msvcp140_codecvt_ids.dll"}:continue
+                    if rel.suffix==".dll" and rel.name not in qt_dll|{"pyside6.abi3.dll"}:continue
                 elif rel.as_posix() not in {"PySide6/plugins/platforms/qwindows.dll","PySide6/plugins/platforms/qoffscreen.dll","PySide6/plugins/imageformats/qico.dll","PySide6/plugins/imageformats/qjpeg.dll","PySide6/plugins/imageformats/qsvg.dll","PySide6/plugins/styles/qmodernwindowsstyle.dll","PySide6/plugins/iconengines/qsvgicon.dll"}:continue
             elif top=="shiboken6" and rel.suffix==".dll" and rel.name!="shiboken6.abi3.dll":continue
-            elif top not in {"shiboken6","zxingcpp","zxing_cpp.libs","PIL","winrt","pymupdf","typing_extensions.py"}:continue
+            elif top not in {"shiboken6","PIL","winrt","pymupdf","typing_extensions.py"}:continue
             p=LIB/rel
             assert entry.hash and entry.hash.mode=='sha256' and base64.urlsafe_b64encode(bytes.fromhex(digest(p))).rstrip(b'=').decode()==entry.hash.value,p.name
             if rel.as_posix() in omitir:
                 omitir.remove(rel.as_posix())
                 continue
-            # Usada também por shiboken e MuPDF antes da carga de Qt.
-            if rel.as_posix()=="PySide6/msvcp140.dll":copiar(p,rt/"msvcp140.dll")
-            else:copiar(p,rt/"packages"/rel)
+            copiar(p,rt/"packages"/rel)
             count+=1
         print(item["nome"],count)
         assert count

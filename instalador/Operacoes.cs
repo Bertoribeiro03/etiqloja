@@ -60,7 +60,33 @@ internal static class Operacoes {
             catch(FileNotFoundException){break;}catch(DirectoryNotFoundException){break;}
         }
     }
+    internal const string RequisitoVC="O EtiqLoja requer Microsoft Visual C++ v14 Redistributable x64 (14.51.36247 ou mais recente). A instalação está ausente, incompleta ou não pôde ser confirmada. Consulte a Microsoft em https://aka.ms/vc14/vc_redist.x64.exe e execute o assistente novamente após instalar ou reparar o componente. Nenhuma instalação automática.";
+    internal static bool VersaoVC(string texto) {
+        Version versao;
+        return Version.TryParse((texto??"").TrimStart('v','V'),out versao) &&
+               versao.Major==14 && versao>=new Version(14,51,36247);
+    }
+    internal static bool RuntimeVC() {
+        try {
+            using(var lm=RegistryKey.OpenBaseKey(RegistryHive.LocalMachine,RegistryView.Registry64))
+            using(var vc=lm.OpenSubKey(@"SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x64")) {
+                if(vc==null || !object.Equals(vc.GetValue("Installed"),1) ||
+                   !VersaoVC(vc.GetValue("Version") as string))return false;
+            }
+            // Assistente x64. Examinar os arquivos do sistema sem carregá-los.
+            foreach(string nome in new[]{"msvcp140","msvcp140_1","msvcp140_2","vcruntime140","vcruntime140_1"}) {
+                string arquivo=Path.Combine(Environment.SystemDirectory,nome+".dll");
+                if(!File.Exists(arquivo)||!VersaoVC(FileVersionInfo.GetVersionInfo(arquivo).FileVersion))return false;
+            }
+            return true;
+        }catch(Exception ex) {
+            if(ex is IOException || ex is UnauthorizedAccessException || ex is System.Security.SecurityException ||
+               ex is System.ComponentModel.Win32Exception || ex is ArgumentException)return false;
+            throw;
+        }
+    }
     public static void Verificar(string dir,bool remover) {
+        if(!remover)Exigir(RuntimeVC(),RequisitoVC);
         SemLinks(dir);
         string antes=Existente();
         Exigir(antes==""||antes==dir,"A manutenção deve usar o destino já registrado.");
@@ -69,9 +95,10 @@ internal static class Operacoes {
         else {
             string codigo=Registro("ProductCode");
             string versao=Registro("DisplayVersion");
-            // A primeira 7.0.1 ainda distribuía o componente ImageMath.
+            // Permitir somente os dois pacotes internos anteriores de mesma versão.
             bool anterior701=Pacote.Versao=="7.0.1" && versao=="7.0.1" &&
-                codigo=="{9F3FD365-1BD8-5844-BF50-2AB57C4051FF}";
+                (codigo=="{9F3FD365-1BD8-5844-BF50-2AB57C4051FF}" ||
+                 codigo=="{8B60A366-FDC1-5B84-87A6-3B065759D9A2}");
             Exigir(codigo==Pacote.Produto || (!remover && (anterior701 ||
                 new Version(versao)<new Version(Pacote.Versao))),"Versão diferente. Use o assistente correspondente.");
             if(Directory.Exists(dir))ConferirArvore(dir);

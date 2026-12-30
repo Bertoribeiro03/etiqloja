@@ -19,10 +19,13 @@ Os scripts são executados com o Python do ambiente virtual, a partir da raiz do
 Exemplos de comandos (ambiente virtual já ativado):
 
 ```powershell
+python scripts/zxing_build.py
 python scripts/build.py
 python testes/entrada.py
 ```
 
-O segundo comando utiliza a imagem isolada build/imagem e uma amostra PDF sintética temporária; não encaminha expedição real. O script testes/test_v6.py contém testes de pacote e instalador; executar conforme os pré-requisitos e isolamento definidos no código. Não execute programas de instalação no Windows principal sem autorização apropriada.
+O primeiro comando usa a pasta isolada preparacao-vc e requer rede na primeira preparação. Compila apenas ZXing-C++ 3.2.2 do sdist oficial com LLVM-MinGW UCRT, CMake, Ninja e nanobind fixados por SHA-256, sem instalar ferramentas no sistema. O vínculo estático aqui é da biblioteca C++ do LLVM. A extensão usa dinamicamente python3.dll e o UCRT do Windows. O pacote final não usa a roda PyPI do ZXing reservada ao desenvolvimento. Compare o hash da roda gerada com distribuicao em src/dependencias.json. Se houver divergência, examine as ferramentas, o ambiente e os imports antes de qualquer alteração dos hashes. O segundo comando verifica todos os insumos e constrói o MSI e o assistente. Use o Visual C++ v14 x64 conforme [instalação](INSTALACAO.md).
+
+O terceiro comando utiliza a imagem isolada build/imagem e uma amostra PDF sintética temporária; não encaminha expedição real. O script testes/test_v6.py contém testes de pacote e instalador; executar conforme os pré-requisitos e isolamento definidos no código. Não execute programas de instalação no Windows principal sem autorização apropriada.
 
 Antes de divulgar, confirmar testes, conteúdo do pacote, hash SHA-256, versão, commit, assinatura, avisos de terceiros, fontes correspondentes e instruções de construção. Os dados de integridade do pacote publicado constam no Release correspondente.

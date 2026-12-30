@@ -3,6 +3,8 @@
 Guia de instalação, atualização e manutenção da versão 7.0.1.
 
 ## Requisitos
+Microsoft Visual C++ v14 Redistributable **x64**, versão 14.51.36247 ou superior da série 14, instalado no Windows. Se necessário, obtenha o [runtime oficial da Microsoft](https://aka.ms/vc14/vc_redist.x64.exe), verifique o fornecedor e leia os termos antes de instalar. Abra o assistente novamente. O EtiqLoja não instala esse componente. Para uso offline, prepare o computador antes.
+
 Windows x64, .NET Framework 4.8, Windows Installer, recurso de OCR do idioma do perfil e uma impressora compatível quando for imprimir. O runtime Python acompanha o pacote; não é necessária instalação separada para uso normal.
 
 ## Instalar pela primeira vez

@@ -12,7 +12,7 @@ VERSION="7.0.1"
 UPGRADE="{A1D3F647-5E5B-48D9-B3FD-C1D1BA17955B}"
 def guid(s):return "{"+str(uuid.uuid5(uuid.UUID(UPGRADE),s)).upper()+"}"
 # A retirada de componentes exige um ProductCode novo, mesmo na 7.0.1.
-PRODUCT=guid("product:"+VERSION+":sem-imagemath")
+PRODUCT=guid("product:"+VERSION+":sem-imagemath-vc-externo")
 INCLUI_ANTERIOR_MESMA_VERSAO=512 if VERSION=="7.0.1" else 0
 MSI=c.WinDLL('msi.dll',winmode=0x800)
 def ok(rc):

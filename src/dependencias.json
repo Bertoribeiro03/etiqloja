@@ -3,6 +3,17 @@
   "exclusoes_empacotamento": {
     "pillow": ["PIL/ImageMath.py", "PIL/_imagingmath.cp315-win_amd64.pyd"]
   },
+  "distribuicao": {
+    "visual_cpp_x64_minimo": "14.51.36247",
+    "zxing-cpp": {
+      "fonte": "zxing_cpp-3.2.2.tar.gz",
+      "sha256_fonte": "bf36676ab13f5c9f084ade185b9bdafd590f7a88eba9f3aec56f1c61483d303f",
+      "arquivo": "zxing_cpp-3.2.2-1etiqloja-cp312-abi3-win_amd64.whl",
+      "sha256": "5b8ad6776b6f042dbcf06c3bde3354017d3b91e14bc144598f814cd51f8625c4",
+      "construcao": "scripts/zxing_build.py",
+      "wheel_pypi": "somente desenvolvimento"
+    }
+  },
   "pacotes": [
     {
       "nome": "pillow",

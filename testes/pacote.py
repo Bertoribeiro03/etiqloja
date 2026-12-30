@@ -59,7 +59,7 @@ try{$s.CopyTo($f)}finally{$s.Dispose();$f.Dispose()}"""
         assert prop["ALLUSERS"]=="1" and prop["REBOOT"]=="ReallySuppress"
         assert prop["REINSTALLMODE"]=="amus"
         versions=dict(linhas("File","File Version"))
-        assert len([x for x in versions.values() if x])==49
+        assert len([x for x in versions.values() if x])==41
         seq={a:int(i) for a,i in linhas("InstallExecuteSequence","Action Sequence")}
         assert seq["InstallInitialize"]<seq["RemoveExistingProducts"]<seq["InstallFiles"]<seq["InstallFinalize"]
         assert {x[0] for x in linhas("Upgrade","ActionProperty")}=={"ANTERIOR","MAISNOVA"}
@@ -93,7 +93,8 @@ try{$s.CopyTo($f)}finally{$s.Dispose();$f.Dispose()}"""
         real[str(rel)]=digest(p)
     assert real==dados
     def afetado(nome):
-        return Path(nome).name.lower().startswith(("imagemath.", "_imagingmath."))
+        from runtime import dll_vc
+        return dll_vc(Path(nome).name) or Path(nome).name.lower().startswith(("imagemath.", "_imagingmath."))
     assert not any(map(afetado,real))
     for arquivo in root.rglob("*.zip"):
         with zipfile.ZipFile(arquivo) as z:

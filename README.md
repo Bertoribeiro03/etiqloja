@@ -16,7 +16,7 @@
 Consulte [Instalação](INSTALACAO.md) e [Manual](src/MANUAL.md). Antes de baixar, confirme a tag, a origem, a assinatura (quando disponível) e o SHA-256 do arquivo. Cada Release identifica o instalador fornecido, a integridade do arquivo e a versão correspondente.
 
 ## Código e construção
-O pacote Windows contém Python, dependências e recursos necessários. Para desenvolver, use a versão e os hashes definidos nos arquivos de dependências do código correspondente; consulte o [guia de desenvolvimento](DESENVOLVIMENTO.md), os scripts de construção e testes. Não use PDFs reais para testes públicos. A amostra sintética é destinada apenas a validação, nunca à expedição. Consulte os scripts e as instruções de construção correspondentes à versão distribuída.
+O pacote inclui Python. É necessário ter o Microsoft Visual C++ v14 Redistributable x64 instalado. Consulte os [pré-requisitos](INSTALACAO.md). Para desenvolver, use a versão e os hashes definidos nos arquivos de dependências do código correspondente; consulte o [guia de desenvolvimento](DESENVOLVIMENTO.md), os scripts de construção e testes. Não use PDFs reais para testes públicos. A amostra sintética é destinada apenas a validação, nunca à expedição. Consulte os scripts e as instruções de construção correspondentes à versão distribuída.
 
 ## Dados e suporte
 O fluxo normal é local e independe de contas de IA. A opção de verificar atualizações usa internet; o GitHub recebe dados de conexão. O aplicativo não emite notas fiscais, não confirma status fiscal e não substitui a conferência física. Contato: etiqloja@gmail.com. Não envie dados de compradores.

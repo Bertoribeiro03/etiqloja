@@ -13,6 +13,9 @@ class Perfil {
     }
     [STAThread] public static int Main(){
         try {
+            Exigir(O.VersaoVC("v14.52.37025.0") && O.VersaoVC("14.51.36247.0"));
+            Exigir(!O.VersaoVC("14.51.36246.0") && !O.VersaoVC(null) && !O.VersaoVC("x64"));
+            Exigir(!O.VersaoVC("14.40.33810.0") && !O.VersaoVC("15.0.0.0"));
             if(!O.Local.StartsWith(AppDomain.CurrentDomain.BaseDirectory)||!O.Documentos.StartsWith(AppDomain.CurrentDomain.BaseDirectory)||O.Admin())return 100;
             foreach(var bad in new[]{@"..\invalido",@"EtiqLoja\arquivo","EtiqLoja:ADS","EtiqLoja. ","Outra","EtiqLoja-Loja 2"}){
                 bool barred=false;

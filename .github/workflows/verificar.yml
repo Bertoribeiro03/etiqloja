@@ -30,7 +30,7 @@ jobs:
       - name: Construir e validar sem instalar
         shell: pwsh
         run: |
-          foreach ($script in 'scripts/build.py','testes/test_rc2.py','testes/test_rc3.py','testes/test_v6.py','src/regressao_segura.py','testes/pacote.py') {
+          foreach ($script in 'scripts/zxing_build.py','scripts/build.py','testes/test_rc2.py','testes/test_rc3.py','testes/test_v6.py','src/regressao_segura.py','testes/pacote.py') {
             .\.venv\Scripts\python.exe -B $script
             if ($LASTEXITCODE) { exit 1 }
           }
