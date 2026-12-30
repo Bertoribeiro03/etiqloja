@@ -12,6 +12,7 @@ Organize etiquetas de transporte, DANFEs simplificadas e listas de embalagem em 
 
 [![Baixar instalador](https://img.shields.io/badge/BAIXAR-Windows%20x64-167D63?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Bertoribeiro03/etiqloja/releases/download/v7.0.1/EtiqLoja-7.0.1-x64.exe)
 [![Manual](https://img.shields.io/badge/MANUAL-Como%20usar-2563EB?style=for-the-badge)](src/MANUAL.md)
+[![Guia visual](https://img.shields.io/badge/GUIA%20VISUAL-Expedicao-167D63?style=for-the-badge)](#fluxo-tiktok-shop)
 [![Instalação](https://img.shields.io/badge/INSTALAÇÃO-Requisitos-475569?style=for-the-badge)](INSTALACAO.md)
 [![Releases](https://img.shields.io/badge/RELEASES-Versões-7C3AED?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Bertoribeiro03/etiqloja/releases)
 
@@ -67,7 +68,9 @@ O EtiqLoja nasceu de uma necessidade real de expedição no e-commerce: reduzir 
 
 <div align="center">
 
-<img src="docs/fluxo-tiktok-shop.svg" alt="Infográfico com oito etapas do TikTok Shop ao EtiqLoja: exportação, download, importação, conferência, organização, prévia, impressão e expedição" width="760" />
+<a href="docs/fluxo-tiktok-shop.png"><img src="docs/fluxo-tiktok-shop.png" alt="Infográfico com oito etapas do TikTok Shop ao EtiqLoja: exportação, download, importação, conferência, organização, prévia, impressão e expedição" width="760" /></a>
+
+<sub>Clique na imagem para abrir o guia em resolução completa.</sub>
 
 </div>
 
@@ -165,7 +168,7 @@ Na primeira utilização, imprima uma página de teste e confira fisicamente a l
 - [ ] Prévia legível, papel e orientação corretos.
 - [ ] Códigos conferidos na etiqueta física; etiquetas complementares junto dos respectivos pacotes.
 
-Se precisar de ajuda, consulte o [manual](src/MANUAL.md), a Central de Ajuda do programa ou [abra um chamado](https://github.com/Bertoribeiro03/etiqloja/issues) com informações fictícias ou devidamente anonimizadas.
+Se precisar de ajuda, consulte o [manual](src/MANUAL.md), a Central de Ajuda do programa ou [abra um chamado](https://github.com/Bertoribeiro03/etiqloja/issues) sem expor dados pessoais de clientes.
 
 > **Dica:** não é necessário instalar ferramentas de captura USB para imprimir. Para o monitoramento experimental da Tomate MDK-006, consulte a seção abaixo.
 
@@ -186,7 +189,7 @@ O monitoramento nasceu de uma investigação prática do próprio projeto EtiqLo
 2. Confira a integridade com o SHA-256 publicado no mesmo Release. O instalador atual não possui assinatura Authenticode; mantenha as proteções do Windows ativas.
 3. Tenha o Microsoft Visual C++ v14 Redistributable x64 14.51.36247 ou superior da série 14. Se necessário, [obtenha o runtime oficial da Microsoft](https://aka.ms/vc14/vc_redist.x64.exe) separadamente.
 4. Instale em Windows x64 com .NET Framework 4.8 e Windows Installer. Para OCR, confirme o recurso de idioma do Windows. Python já acompanha o programa.
-5. Faça a primeira importação com arquivos fictícios. Confira a prévia e os códigos antes de imprimir.
+5. Abra o EtiqLoja, importe os PDFs originais dos pedidos e confira a prévia e os códigos antes de imprimir.
 
 [Guia completo de instalação, atualização e desinstalação](INSTALACAO.md).
 
