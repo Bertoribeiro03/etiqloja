@@ -108,4 +108,4 @@ Código próprio sob [AGPL-3.0-only](src/LICENSE). Cada dependência conserva se
 
 **📦 EtiqLoja · Da etiqueta à entrega 🚚**
 
-</div>\n
+</div>
